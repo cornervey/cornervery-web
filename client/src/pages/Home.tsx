@@ -547,23 +547,15 @@ export default function Home() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2">{t('label-quantity')}</label>
-                  <Select value={formData.quantity} onValueChange={(value) => setFormData({ ...formData, quantity: value })}>
-                    <SelectTrigger className="input-base">
-                      <SelectValue placeholder={t('qty-placeholder')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="1">{t('qty-1')}</SelectItem>
-                      <SelectItem value="2">{t('qty-2')}</SelectItem>
-                      <SelectItem value="3">{t('qty-3')}</SelectItem>
-                      <SelectItem value="100">{t('qty-100')}</SelectItem>
-                      <SelectItem value="200">{t('qty-200')}</SelectItem>
-                      <SelectItem value="300">{t('qty-300')}</SelectItem>
-                      <SelectItem value="500">{t('qty-500')}</SelectItem>
-                      <SelectItem value="1000">{t('qty-1000')}</SelectItem>
-                      <SelectItem value="other">{t('qty-other')}</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <label className="block text-sm font-semibold mb-2">{t('label-quantity')} {language === 'ko' ? '(3개까지 비교견적 입력 가능)' : '(Up to 3 comparative quotes)'}</label>
+                  <Input
+                    type="text"
+                    value={formData.quantity}
+                    onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
+                    placeholder={language === 'ko' ? '예: 100, 200, 300' : 'e.g., 100, 200, 300'}
+                    required
+                    className="input-base"
+                  />
                 </div>
               </div>
 
