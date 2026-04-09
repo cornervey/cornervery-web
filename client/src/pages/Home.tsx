@@ -62,7 +62,7 @@ const translations = {
     'as-email': '📧 cornervery@gmail.com',
     'custom-title': '주문제작 문의',
     'custom-desc': '코너버리 기성박스를 맞춤 제작으로 주문하세요. 아래 양식을 작성하여 제출해주시면 담당자가 연락드리겠습니다.',
-    'custom-compare': '💡 여러 사이즈를 비교견적하고 싶으시면 제작수량 항목에 입력해주세요. (예: 100, 200, 300)',
+    'compare-size-note': '- 여러 사이즈로 비교견적을 원하실 경우 문의 메시지에 다른 사이즈도 추가 작성해주세요',
     'label-author': '작성자/업체명 *',
     'label-email': '이메일 *',
     'label-contact': '연락처 *',
@@ -167,7 +167,7 @@ const translations = {
     'as-hours': '⏰ 10:00 - 16:00 (Excluding weekends and holidays, Lunch 12:00 - 13:00)',
     'as-email': '📧 cornervery@gmail.com',
     'custom-title': 'Custom Order Inquiry',
-    'custom-compare': '💡 If you want to compare multiple sizes, please enter them in the quantity field. (e.g., 100, 200, 300)',
+    'compare-size-note': '- If you want to compare multiple sizes, please add other sizes in the inquiry message.',
     'custom-desc': 'Order custom-made Cornervery ready-made boxes. Please fill out the form below and submit it, and our staff will contact you.',
     'label-author': 'Author/Company Name *',
     'label-email': 'Email *',
@@ -498,9 +498,6 @@ export default function Home() {
               <h2 className="section-title-text">{t('custom-title')}</h2>
             </div>
             <p className="text-lg mb-8 text-muted-foreground">{t('custom-desc')}</p>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-8">
-              <p className="text-sm text-amber-800">{t('custom-compare')}</p>
-            </div>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
@@ -605,6 +602,7 @@ export default function Home() {
                   className="input-base"
                 />
                 <p className="text-xs text-muted-foreground mt-1">{t('size-note')}</p>
+                <p className="text-xs text-amber-700 mt-2 font-medium">{t('compare-size-note')}</p>
               </div>
 
               <div>
