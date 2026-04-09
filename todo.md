@@ -44,3 +44,6 @@
 - [x] Render 배포 설정 파일 생성 (Procfile, render.yaml)
 - [x] Supabase 데이터베이스 마이그레이션 SQL 스크립트 제공
 - [x] GitHub 저장소 생성 및 코드 푸시 가이드 제공
+
+## 최신 수정 요청
+- [ ] 주문제작 문의 폼 위에 비교견적 안내 문구 추가

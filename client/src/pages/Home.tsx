@@ -62,6 +62,7 @@ const translations = {
     'as-email': '📧 cornervery@gmail.com',
     'custom-title': '주문제작 문의',
     'custom-desc': '코너버리 기성박스를 맞춤 제작으로 주문하세요. 아래 양식을 작성하여 제출해주시면 담당자가 연락드리겠습니다.',
+    'custom-compare': '💡 여러 사이즈를 비교견적하고 싶으시면 제작수량 항목에 입력해주세요. (예: 100, 200, 300)',
     'label-author': '작성자/업체명 *',
     'label-email': '이메일 *',
     'label-contact': '연락처 *',
@@ -166,6 +167,7 @@ const translations = {
     'as-hours': '⏰ 10:00 - 16:00 (Excluding weekends and holidays, Lunch 12:00 - 13:00)',
     'as-email': '📧 cornervery@gmail.com',
     'custom-title': 'Custom Order Inquiry',
+    'custom-compare': '💡 If you want to compare multiple sizes, please enter them in the quantity field. (e.g., 100, 200, 300)',
     'custom-desc': 'Order custom-made Cornervery ready-made boxes. Please fill out the form below and submit it, and our staff will contact you.',
     'label-author': 'Author/Company Name *',
     'label-email': 'Email *',
@@ -496,6 +498,9 @@ export default function Home() {
               <h2 className="section-title-text">{t('custom-title')}</h2>
             </div>
             <p className="text-lg mb-8 text-muted-foreground">{t('custom-desc')}</p>
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-8">
+              <p className="text-sm text-amber-800">{t('custom-compare')}</p>
+            </div>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
