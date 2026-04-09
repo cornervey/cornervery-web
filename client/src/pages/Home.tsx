@@ -556,6 +556,9 @@ export default function Home() {
                     required
                     className="input-base"
                   />
+                  <p className="text-xs text-amber-600 mt-2 font-medium">
+                    {language === 'ko' ? '💡 100개, 200개는 단가가 높습니다. 더 저렴한 견적을 원하시면 300개 이상을 추천드립니다.' : '💡 100 and 200 units have higher unit prices. For better pricing, we recommend 300 units or more.'}
+                  </p>
                 </div>
               </div>
 
