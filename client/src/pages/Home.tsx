@@ -346,60 +346,53 @@ export default function Home() {
             </div>
             <p className="text-lg mb-12 text-muted-foreground max-w-2xl">{t('materials-desc')}</p>
             
-            <div className="space-y-12">
-              {/* Black */}
-              <div>
-                <h3 className="text-lg font-bold mb-6">{t('materials-subtitle1')}</h3>
-                <div className="card-base p-8 bg-slate-900 text-white">
-                  <h4 className="font-bold mb-2">{t('materials-black1')}</h4>
-                  <p className="text-sm opacity-90">{t('materials-black1-desc')}</p>
-                </div>
-              </div>
-
-              {/* Gray */}
-              <div>
-                <h3 className="text-lg font-bold mb-6">{t('materials-subtitle2')}</h3>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="card-base p-8 bg-slate-400 text-slate-900">
-                    <h4 className="font-bold mb-2">{t('materials-gray1')}</h4>
-                    <p className="text-sm">{t('materials-gray1-desc')}</p>
-                  </div>
-                  <div className="card-base p-8 bg-slate-600 text-white">
-                    <h4 className="font-bold mb-2">{t('materials-gray2')}</h4>
-                    <p className="text-sm">{t('materials-gray2-desc')}</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* White */}
-              <div>
-                <h3 className="text-lg font-bold mb-6">{t('materials-subtitle3')}</h3>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="card-base p-8 bg-white text-slate-900 border-2 border-slate-200">
-                    <h4 className="font-bold mb-2">{t('materials-white1')}</h4>
-                    <p className="text-sm">{t('materials-white1-desc')}</p>
-                  </div>
-                  <div className="card-base p-8 bg-amber-50 text-slate-900">
-                    <h4 className="font-bold mb-2">{t('materials-white2')}</h4>
-                    <p className="text-sm">{t('materials-white2-desc')}</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Other */}
-              <div>
-                <h3 className="text-lg font-bold mb-6">{t('materials-subtitle4')}</h3>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="card-base p-8 bg-amber-900 text-white">
-                    <h4 className="font-bold mb-2">{t('materials-other1')}</h4>
-                    <p className="text-sm opacity-90">{t('materials-other1-desc')}</p>
-                  </div>
-                  <div className="card-base p-8 bg-green-100 text-slate-900">
-                    <h4 className="font-bold mb-2">{t('materials-other2')}</h4>
-                    <p className="text-sm">{t('materials-other2-desc')}</p>
-                  </div>
-                </div>
-              </div>
+            <div className="card-base p-8 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b-2 border-border">
+                    <th className="text-left py-3 px-4 font-bold">재질명</th>
+                    <th className="text-left py-3 px-4 font-bold">사이즈 (가로 x 세로 x 높이, cm)</th>
+                    <th className="text-left py-3 px-4 font-bold">특징</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-border hover:bg-muted/50 transition-colors">
+                    <td className="py-3 px-4 font-semibold">뉴에코블랙</td>
+                    <td className="py-3 px-4">6×6×3, 9×9×5, 14×10×3, 18×6×4.5</td>
+                    <td className="py-3 px-4 text-muted-foreground">검정색, 고급스러운 느낌</td>
+                  </tr>
+                  <tr className="border-b border-border hover:bg-muted/50 transition-colors">
+                    <td className="py-3 px-4 font-semibold">E보드</td>
+                    <td className="py-3 px-4">6×6×3, 9×9×5, 14×10×3, 18×6×4.5</td>
+                    <td className="py-3 px-4 text-muted-foreground">가벼운 골판지</td>
+                  </tr>
+                  <tr className="border-b border-border hover:bg-muted/50 transition-colors">
+                    <td className="py-3 px-4 font-semibold">NS보드</td>
+                    <td className="py-3 px-4">9×9×5, 9×9×6, 15×15×6, 22×18×4</td>
+                    <td className="py-3 px-4 text-muted-foreground">중간 두께 골판지</td>
+                  </tr>
+                  <tr className="border-b border-border hover:bg-muted/50 transition-colors">
+                    <td className="py-3 px-4 font-semibold">쿠션지</td>
+                    <td className="py-3 px-4">9×9×5, 12×11.5×6.5, 14×10×3, 20×12×5, 22×14×8</td>
+                    <td className="py-3 px-4 text-muted-foreground">완충 기능이 있는 종이</td>
+                  </tr>
+                  <tr className="border-b border-border hover:bg-muted/50 transition-colors">
+                    <td className="py-3 px-4 font-semibold">로얄아이보리</td>
+                    <td className="py-3 px-4">12×11.5×6.5, 22×18×4</td>
+                    <td className="py-3 px-4 text-muted-foreground">베이지 색상, 고급 느낌</td>
+                  </tr>
+                  <tr className="border-b border-border hover:bg-muted/50 transition-colors">
+                    <td className="py-3 px-4 font-semibold">얼스팩</td>
+                    <td className="py-3 px-4">10×10×5, 15×12×6, 20×15×8, 25×20×10</td>
+                    <td className="py-3 px-4 text-muted-foreground">친환경 재생지</td>
+                  </tr>
+                  <tr className="hover:bg-muted/50 transition-colors">
+                    <td className="py-3 px-4 font-semibold">에스카보드</td>
+                    <td className="py-3 px-4">8×8×4, 12×10×5, 16×12×6, 20×16×8</td>
+                    <td className="py-3 px-4 text-muted-foreground">강화 골판지</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
