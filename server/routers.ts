@@ -24,8 +24,9 @@ export const appRouter = router({
     submit: publicProcedure
       .input(
         z.object({
-          author: z.string().min(1, "작성자명은 필수입니다"),
-          contact: z.string().min(1, "연락처는 필수입니다"),
+          author: z.string().min(1, "작성자명은 중시입니다"),
+          email: z.string().email("유효한 이메일 주소를 입력하세요"),
+          contact: z.string().min(1, "연락처는 중시입니다"),
           product: z.string().min(1, "상품명은 필수입니다"),
           quantity: z.string().min(1, "수량은 필수입니다"),
           boxType: z.string().min(1, "제작형태는 필수입니다"),
@@ -49,6 +50,7 @@ export const appRouter = router({
           const notificationTitle = `새로운 주문제작 문의 (${input.language === "ko" ? "한국어" : "English"})`;
           const notificationContent = `
 작성자: ${input.author}
+이메일: ${input.email}
 연락처: ${input.contact}
 상품명: ${input.product}
 수량: ${input.quantity}

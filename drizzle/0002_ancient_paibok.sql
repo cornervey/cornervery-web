@@ -1,0 +1,1 @@
+ALTER TABLE `inquiries` ADD `email` varchar(255) NOT NULL;

@@ -22,6 +22,7 @@ describe("inquiry.submit", () => {
 
     const result = await caller.inquiry.submit({
       author: "Test Author",
+      email: "test@example.com",
       contact: "010-1234-5678",
       product: "Test Product",
       quantity: "100",
@@ -43,6 +44,7 @@ describe("inquiry.submit", () => {
     try {
       await caller.inquiry.submit({
         author: "",
+        email: "test@example.com",
         contact: "010-1234-5678",
         product: "Test Product",
         quantity: "100",
@@ -64,6 +66,7 @@ describe("inquiry.submit", () => {
 
     const result = await caller.inquiry.submit({
       author: "Test Author",
+      email: "test@example.com",
       contact: "010-1234-5678",
       product: "Test Product",
       quantity: "100",
@@ -84,6 +87,7 @@ describe("inquiry.submit", () => {
 
     const result = await caller.inquiry.submit({
       author: "Test Author",
+      email: "test@example.com",
       contact: "010-1234-5678",
       product: "Test Product",
       quantity: "100",
@@ -92,8 +96,8 @@ describe("inquiry.submit", () => {
       topHeight: "5",
       boxSize: "10 x 10 x 5",
       paperType: "뉴에코블랙 합지",
-      finishing: "먹박 유광",
-      divider: "칸막이 필요",
+      finishing: "먼믹 유광",
+      divider: "칬막이 중시",
       address: "서울시 강남구",
       message: "추가 문의사항",
       language: "ko",

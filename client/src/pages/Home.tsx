@@ -24,17 +24,17 @@ const translations = {
     'materials-desc': '코너버리에서 제공하는 다양한 기성박스 종류와 사이즈를 확인하세요.',
     'materials-subtitle1': '블랙 색상',
     'materials-black1': '뉴에코블랙 합지',
-    'materials-black1-desc': '친환경 소재의 검은색 합지로 내구성이 우수합니다.',
+    'materials-black1-desc': '친환경 소재의 검은색 합지로 내구성이 우수합니다. 사이즈: 6x6x3, 9x9x5, 14x10x3, 18x6x4.5 (cm)',
     'materials-subtitle2': '그레이 색상',
     'materials-gray1': 'E보드',
-    'materials-gray1-desc': '가볍고 경제적인 그레이 색상 재질로 다양한 사이즈가 제공됩니다.',
+    'materials-gray1-desc': '가볍고 경제적인 그레이 색상 재질로 다양한 사이즈가 제공됩니다. 사이즈: 6x6x3, 9x9x5, 14x10x3, 18x6x4.5 (cm)',
     'materials-gray2': 'NS보드',
-    'materials-gray2-desc': '고급 그레이 재질로 튼튼하고 고급스러운 느낌을 연출합니다.',
+    'materials-gray2-desc': '고급 그레이 재질로 튼튼하고 고급스러운 느낌을 연출합니다. 사이즈: 9x9x5, 9x9x6, 15x15x6, 22x18x4 (cm)',
     'materials-subtitle3': '화이트 색상',
     'materials-white1': '쿠션지',
-    'materials-white1-desc': '부드러운 화이트 색상으로 고급스러운 패키징에 적합합니다.',
+    'materials-white1-desc': '부드러운 화이트 색상으로 고급스러운 패키징에 적합합니다. 사이즈: 9x9x5, 12x11.5x6.5, 14x10x3, 20x12x5, 22x14x8 (cm)',
     'materials-white2': '로얄아이보리 합지',
-    'materials-white2-desc': '따뜻한 톤의 화이트 색상으로 고급 패키징에 최적입니다.',
+    'materials-white2-desc': '따뜻한 톤의 화이트 색상으로 고급 패키징에 최적입니다. 사이즈: 12x11.5x6.5, 22x18x4 (cm)',
     'materials-subtitle4': '기타 색상',
     'materials-other1': '에스카 보드',
     'materials-other1-desc': '독특한 색감의 특수 재질로 개성있는 패키징을 연출합니다.',
@@ -63,6 +63,7 @@ const translations = {
     'custom-title': '주문제작 문의',
     'custom-desc': '코너버리 기성박스를 맞춤 제작으로 주문하세요. 아래 양식을 작성하여 제출해주시면 담당자가 연락드리겠습니다.',
     'label-author': '작성자/업체명 *',
+    'label-email': '이메일 *',
     'label-contact': '연락처 *',
     'label-product': '내용물(상품명) *',
     'label-quantity': '제작수량 *',
@@ -127,17 +128,17 @@ const translations = {
     'materials-desc': 'Check out the various types and sizes of ready-made boxes provided by Cornervery.',
     'materials-subtitle1': 'Black Color',
     'materials-black1': 'New Eco Black Composite',
-    'materials-black1-desc': 'Eco-friendly black composite with excellent durability.',
+    'materials-black1-desc': 'Eco-friendly black composite with excellent durability. Sizes: 6x6x3, 9x9x5, 14x10x3, 18x6x4.5 (cm)',
     'materials-subtitle2': 'Gray Color',
     'materials-gray1': 'E-board',
-    'materials-gray1-desc': 'Lightweight and economical gray material available in various sizes.',
+    'materials-gray1-desc': 'Lightweight and economical gray material available in various sizes. Sizes: 6x6x3, 9x9x5, 14x10x3, 18x6x4.5 (cm)',
     'materials-gray2': 'NS Board',
-    'materials-gray2-desc': 'Premium gray material with sturdy and luxurious feel.',
+    'materials-gray2-desc': 'Premium gray material with sturdy and luxurious feel. Sizes: 9x9x5, 9x9x6, 15x15x6, 22x18x4 (cm)',
     'materials-subtitle3': 'White Color',
     'materials-white1': 'Cushion Paper',
-    'materials-white1-desc': 'Soft white color suitable for luxury packaging.',
+    'materials-white1-desc': 'Soft white color suitable for luxury packaging. Sizes: 9x9x5, 12x11.5x6.5, 14x10x3, 20x12x5, 22x14x8 (cm)',
     'materials-white2': 'Royal Ivory Composite',
-    'materials-white2-desc': 'Warm-toned white color optimal for premium packaging.',
+    'materials-white2-desc': 'Warm-toned white color optimal for premium packaging. Sizes: 12x11.5x6.5, 22x18x4 (cm)',
     'materials-subtitle4': 'Other Colors',
     'materials-other1': 'Esca Board',
     'materials-other1-desc': 'Unique colored special material for distinctive packaging.',
@@ -166,6 +167,7 @@ const translations = {
     'custom-title': 'Custom Order Inquiry',
     'custom-desc': 'Order custom-made Cornervery ready-made boxes. Please fill out the form below and submit it, and our staff will contact you.',
     'label-author': 'Author/Company Name *',
+    'label-email': 'Email *',
     'label-contact': 'Contact *',
     'label-product': 'Product Name *',
     'label-quantity': 'Production Quantity *',
@@ -220,6 +222,7 @@ export default function Home() {
   const [isHeaderFixed, setIsHeaderFixed] = useState(false);
   const [formData, setFormData] = useState({
     author: '',
+    email: '',
     contact: '',
     product: '',
     quantity: '',
@@ -258,6 +261,7 @@ export default function Home() {
       toast.success(result.message);
       setFormData({
         author: '',
+        email: '',
         contact: '',
         product: '',
         quantity: '',
@@ -423,6 +427,13 @@ export default function Home() {
               <p className="text-muted-foreground">{t('guide-content1')}</p>
             </div>
 
+            <div className="card-base p-8 mb-8">
+              <h3 className="text-xl font-bold mb-4">스테이플러 사용법 동영상</h3>
+              <a href="https://youtu.be/2Xa0SjYElgs?si=cGDCgcEpylkA_RpI" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
+                <span>🎥 YouTube에서 보기</span>
+              </a>
+            </div>
+
             <div className="card-base p-8">
               <h3 className="text-xl font-bold mb-4">{t('guide-subtitle2')}</h3>
               <div className="space-y-2 text-muted-foreground">
@@ -458,6 +469,27 @@ export default function Home() {
                 </div>
               </div>
             </div>
+
+            <div className="card-base p-8">
+              <h3 className="text-xl font-bold mb-6">부품 교체 동영상</h3>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div>
+                  <a href="https://youtu.be/n6xiGrmB5uc?si=ShWIiVO6L8vse4Mj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
+                    <span>🎥 베어링 교체</span>
+                  </a>
+                </div>
+                <div>
+                  <a href="https://youtu.be/n6xiGrmB5uc?si=ShWIiVO6L8vse4Mj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
+                    <span>🎥 레일 받침 스프링 교체</span>
+                  </a>
+                </div>
+                <div>
+                  <a href="https://youtu.be/JcUgAz7YTwI?si=tdu8gGxIzFeO-2Ot" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
+                    <span>🎥 레일 스프링 교체</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -482,6 +514,20 @@ export default function Home() {
                     className="input-base"
                   />
                 </div>
+                <div>
+                  <label className="block text-sm font-semibold mb-2">{t('label-email')}</label>
+                  <Input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    required
+                    className="input-base"
+                    placeholder={t('email-placeholder')}
+                  />
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-semibold mb-2">{t('label-contact')}</label>
                   <Input

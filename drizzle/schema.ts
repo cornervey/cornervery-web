@@ -31,6 +31,7 @@ export type InsertUser = typeof users.$inferInsert;
 export const inquiries = mysqlTable("inquiries", {
   id: int("id").autoincrement().primaryKey(),
   author: varchar("author", { length: 255 }).notNull(), // 작성자/업체명
+  email: varchar("email", { length: 255 }).notNull(), // 이메일
   contact: varchar("contact", { length: 255 }).notNull(), // 연락처
   product: varchar("product", { length: 255 }).notNull(), // 내용물(상품명)
   quantity: varchar("quantity", { length: 100 }).notNull(), // 제작수량
