@@ -1,0 +1,20 @@
+CREATE TABLE `inquiries` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`author` varchar(255) NOT NULL,
+	`contact` varchar(255) NOT NULL,
+	`product` varchar(255) NOT NULL,
+	`quantity` varchar(100) NOT NULL,
+	`boxType` varchar(100) NOT NULL,
+	`boxShape` varchar(100) NOT NULL,
+	`topHeight` varchar(50),
+	`boxSize` varchar(100) NOT NULL,
+	`paperType` varchar(255) NOT NULL,
+	`finishing` text,
+	`divider` text,
+	`address` text,
+	`message` text,
+	`language` varchar(10) NOT NULL DEFAULT 'ko',
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `inquiries_id` PRIMARY KEY(`id`)
+);

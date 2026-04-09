@@ -25,4 +25,28 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+/**
+ * Inquiry form submissions for custom box orders
+ */
+export const inquiries = mysqlTable("inquiries", {
+  id: int("id").autoincrement().primaryKey(),
+  author: varchar("author", { length: 255 }).notNull(), // 작성자/업체명
+  contact: varchar("contact", { length: 255 }).notNull(), // 연락처
+  product: varchar("product", { length: 255 }).notNull(), // 내용물(상품명)
+  quantity: varchar("quantity", { length: 100 }).notNull(), // 제작수량
+  boxType: varchar("boxType", { length: 100 }).notNull(), // 제작형태 (패키지 전개도, 스테이플링박스)
+  boxShape: varchar("boxShape", { length: 100 }).notNull(), // 박스형태 (상하박스, 규격 외)
+  topHeight: varchar("topHeight", { length: 50 }), // 상단높이 (cm)
+  boxSize: varchar("boxSize", { length: 100 }).notNull(), // 박스규격 (가로 x 세로 x 높이)
+  paperType: varchar("paperType", { length: 255 }).notNull(), // 종이선택
+  finishing: text("finishing"), // 후가공
+  divider: text("divider"), // 식기리 및 칸막이
+  address: text("address"), // 납품주소
+  message: text("message"), // 문의 메시지
+  language: varchar("language", { length: 10 }).default("ko").notNull(), // 제출 언어
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Inquiry = typeof inquiries.$inferSelect;
+export type InsertInquiry = typeof inquiries.$inferInsert;
