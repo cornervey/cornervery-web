@@ -68,6 +68,7 @@ const translations = {
     'label-product': '내용물(상품명) *',
     'label-quantity': '제작수량 *',
     'qty-placeholder': '선택하세요',
+    'qty-1': '1개',
     'qty-2': '2개',
     'qty-3': '3개',
     'qty-100': '100개',
@@ -172,6 +173,7 @@ const translations = {
     'label-product': 'Product Name *',
     'label-quantity': 'Production Quantity *',
     'qty-placeholder': 'Select',
+    'qty-1': '1 unit',
     'qty-2': '2 units',
     'qty-3': '3 units',
     'qty-100': '100 units',
@@ -551,6 +553,7 @@ export default function Home() {
                       <SelectValue placeholder={t('qty-placeholder')} />
                     </SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="1">{t('qty-1')}</SelectItem>
                       <SelectItem value="2">{t('qty-2')}</SelectItem>
                       <SelectItem value="3">{t('qty-3')}</SelectItem>
                       <SelectItem value="100">{t('qty-100')}</SelectItem>
