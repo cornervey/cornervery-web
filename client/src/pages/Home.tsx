@@ -133,21 +133,28 @@ const translations = {
     'materials-subtitle1': 'Black Color',
     'materials-black1': 'New Eco Black Composite',
     'materials-black1-desc': 'Eco-friendly black composite with excellent durability. Sizes: 6x6x3, 9x9x5, 14x10x3, 18x6x4.5 (cm)',
+    'materials-black1-feature': 'Eco-friendly black composite offering a luxurious feel and excellent durability',
     'materials-subtitle2': 'Gray Color',
     'materials-gray1': 'E-board',
     'materials-gray1-desc': 'Lightweight and economical gray material available in various sizes. Sizes: 6x6x3, 9x9x5, 14x10x3, 18x6x4.5 (cm)',
+    'materials-gray1-feature': 'Lightweight and economical gray material widely used for general packaging',
     'materials-gray2': 'NS Board',
     'materials-gray2-desc': 'Premium gray material with sturdy and luxurious feel. Sizes: 9x9x5, 9x9x6, 15x15x6, 22x18x4 (cm)',
+    'materials-gray2-feature': 'Premium gray material boasting excellent strength and luxurious texture',
     'materials-subtitle3': 'White Color',
     'materials-white1': 'Cushion Paper',
     'materials-white1-desc': 'Soft white color suitable for luxury packaging. Sizes: 9x9x5, 12x11.5x6.5, 14x10x3, 20x12x5, 22x14x8 (cm)',
+    'materials-white1-feature': 'Soft white cushion paper ideal for luxury packaging',
     'materials-white2': 'Royal Ivory Composite',
     'materials-white2-desc': 'Warm-toned white color optimal for premium packaging. Sizes: 12x11.5x6.5, 22x18x4 (cm)',
+    'materials-white2-feature': 'Bright white premium composite creating refined packaging',
     'materials-subtitle4': 'Other Colors',
     'materials-other1': 'Esca Board',
     'materials-other1-desc': 'Unique colored special material for distinctive packaging.',
+    'materials-other1-feature': 'Special board with unique color expressing distinctive brand image',
     'materials-other2': 'Earthpack Composite',
     'materials-other2-desc': 'Eco-friendly special material suitable for environmentally conscious brands.',
+    'materials-other2-feature': 'Eco-friendly special composite suitable for brands pursuing sustainable packaging',
     'guide-title': 'Stapler Usage Guide',
     'guide-desc': 'Learn how to use the Cornervery stapler correctly.',
     'step1': 'Box Preparation',
@@ -358,46 +365,46 @@ export default function Home() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b-2 border-border">
-                    <th className="text-left py-3 px-4 font-bold">재질명</th>
-                    <th className="text-left py-3 px-4 font-bold">사이즈 (가로 x 세로 x 높이, cm)</th>
-                    <th className="text-left py-3 px-4 font-bold">특징</th>
+                    <th className="text-left py-3 px-4 font-bold">{language === 'ko' ? '재질명' : 'Material'}</th>
+                    <th className="text-left py-3 px-4 font-bold">{language === 'ko' ? '사이즈 (가로 x 세로 x 높이, cm)' : 'Sizes (W x D x H, cm)'}</th>
+                    <th className="text-left py-3 px-4 font-bold">{language === 'ko' ? '특징' : 'Features'}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
-                    <td className="py-3 px-4 font-semibold">뉴에코블랙</td>
+                    <td className="py-3 px-4 font-semibold">{language === 'ko' ? '뉴에코블랙' : 'New Eco Black'}</td>
                     <td className="py-3 px-4">6×6×3, 9×9×5, 14×10×3, 18×6×4.5</td>
-                    <td className="py-3 px-4 text-muted-foreground">친환경 소재의 검은색 합지로 고급스러운 느낌과 우수한 내구성을 제공합니다</td>
+                    <td className="py-3 px-4 text-muted-foreground">{t('materials-black1-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
-                    <td className="py-3 px-4 font-semibold">E보드</td>
+                    <td className="py-3 px-4 font-semibold">{language === 'ko' ? 'E보드' : 'E-board'}</td>
                     <td className="py-3 px-4">6×6×3, 9×9×5, 14×10×3, 18×6×4.5</td>
-                    <td className="py-3 px-4 text-muted-foreground">가볍고 경제적인 그레이 색상 재질로 일반적인 패키징에 널리 사용됩니다</td>
+                    <td className="py-3 px-4 text-muted-foreground">{t('materials-gray1-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
-                    <td className="py-3 px-4 font-semibold">NS보드</td>
+                    <td className="py-3 px-4 font-semibold">{language === 'ko' ? 'NS보드' : 'NS Board'}</td>
                     <td className="py-3 px-4">9×9×5, 9×9×6, 15×15×6, 22×18×4</td>
-                    <td className="py-3 px-4 text-muted-foreground">프리미엄 그레이 재질로 뛰어난 강도와 고급스러운 질감을 자랑합니다</td>
+                    <td className="py-3 px-4 text-muted-foreground">{t('materials-gray2-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
-                    <td className="py-3 px-4 font-semibold">쿠션지</td>
+                    <td className="py-3 px-4 font-semibold">{language === 'ko' ? '쿠션지' : 'Cushion Paper'}</td>
                     <td className="py-3 px-4">9×9×5, 12×11.5×6.5, 14×10×3, 20×12×5, 22×14×8</td>
-                    <td className="py-3 px-4 text-muted-foreground">부드러운 화이트 색상의 쿠션지로 럭셔리한 패키징에 최적입니다</td>
+                    <td className="py-3 px-4 text-muted-foreground">{t('materials-white1-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
-                    <td className="py-3 px-4 font-semibold">로얄아이보리</td>
+                    <td className="py-3 px-4 font-semibold">{language === 'ko' ? '로얄아이보리' : 'Royal Ivory'}</td>
                     <td className="py-3 px-4">12×11.5×6.5, 22×18×4</td>
-                    <td className="py-3 px-4 text-muted-foreground">밝은 화이트 색상의 고급 합지로 세련된 패키징을 연출합니다</td>
+                    <td className="py-3 px-4 text-muted-foreground">{t('materials-white2-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
-                    <td className="py-3 px-4 font-semibold">얼스팩</td>
+                    <td className="py-3 px-4 font-semibold">{language === 'ko' ? '얼스팩' : 'Earthpack'}</td>
                     <td className="py-3 px-4">10×10×5, 15×12×6, 20×15×8, 25×20×10</td>
-                    <td className="py-3 px-4 text-muted-foreground">친환경 소재의 특수 합지로 지속가능한 패키징을 추구하는 브랜드에 적합합니다</td>
+                    <td className="py-3 px-4 text-muted-foreground">{t('materials-other2-feature')}</td>
                   </tr>
                   <tr className="hover:bg-muted/50 transition-colors">
-                    <td className="py-3 px-4 font-semibold">에스카보드</td>
+                    <td className="py-3 px-4 font-semibold">{language === 'ko' ? '에스카보드' : 'Esca Board'}</td>
                     <td className="py-3 px-4">8×8×4, 12×10×5, 16×12×6, 20×16×8</td>
-                    <td className="py-3 px-4 text-muted-foreground">독특한 색감의 특수 보드로 차별화된 브랜드 이미지를 표현합니다</td>
+                    <td className="py-3 px-4 text-muted-foreground">{t('materials-other1-feature')}</td>
                   </tr>
                 </tbody>
               </table>
