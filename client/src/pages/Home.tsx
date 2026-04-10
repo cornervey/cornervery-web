@@ -87,9 +87,11 @@ const translations = {
     'box-shape-topbottom': '상하박스',
     'box-shape-custom': '규격 외 형태 (별도 문의)',
     'label-top-height': '상단높이 (cm)',
+    'top-height-note': '(단차를 두실 경우 입력하세요)',
     'label-box-size': '박스규격 - 하단 내측 기준 (cm) *',
     'size-note': '※ 높이가 8cm를 초과할 시 박스 사이에 벌어짐이 있을 수도 있습니다.',
     'label-paper-type': '종이선택 *',
+    'paper-type-note': '(예: 뉴에코블랙 합지, E보드, NS보드, 쿠션지, 로얄아이보리 합지, 에스카보드, 얼스팩 합지 등)',
     'label-finishing': '후가공',
     'finishing-placeholder': '정확한 견적을 위해 후가공 시안 이미지 전달 부탁드립니다.',
     'label-divider': '식기리 및 칸막이',
@@ -190,12 +192,14 @@ const translations = {
     'box-type-stapling': 'Stapling Box',
     'label-box-shape': 'Box Shape *',
     'box-shape-placeholder': 'Select',
-    'box-shape-topbottom': 'Top & Bottom Box',
+    'box-shape-topbottom': 'Two-piece Box',
     'box-shape-custom': 'Custom Shape (Contact)',
     'label-top-height': 'Top Height (cm)',
+    'top-height-note': '(Enter if you want to create a step difference)',
     'label-box-size': 'Box Dimensions - Bottom Interior (cm) *',
     'size-note': '※ If height exceeds 8cm, there may be gaps between boxes.',
     'label-paper-type': 'Paper Type *',
+    'paper-type-note': '(e.g., New Eco Black Composite, E-board, NS Board, Cushion Paper, Royal Ivory Composite, Esca Board, Earthpack Composite, etc.)',
     'label-finishing': 'Finishing',
     'finishing-placeholder': 'Please provide finishing mockup image for accurate quote.',
     'label-divider': 'Dividers & Partitions',
@@ -614,6 +618,7 @@ export default function Home() {
                   onChange={(e) => setFormData({ ...formData, topHeight: e.target.value })}
                   className="input-base"
                 />
+                <p className="text-xs text-amber-700 mt-1 font-medium">{t('top-height-note')}</p>
               </div>
 
               <div>
@@ -626,6 +631,7 @@ export default function Home() {
                   required
                   className="input-base"
                 />
+                <p className="text-xs text-muted-foreground mt-1">{t('paper-type-note')}</p>
               </div>
 
               <div>
