@@ -319,9 +319,9 @@ export default function Home() {
           <nav className="hidden md:flex items-center gap-8">
             <button onClick={() => scrollToSection('about')} className="text-sm hover:text-accent transition-colors">{t('nav-about')}</button>
             <button onClick={() => scrollToSection('materials')} className="text-sm hover:text-accent transition-colors">{t('nav-materials')}</button>
+            <button onClick={() => scrollToSection('inquiry')} className="text-sm hover:text-accent transition-colors">{t('nav-inquiry')}</button>
             <button onClick={() => scrollToSection('guide')} className="text-sm hover:text-accent transition-colors">{t('nav-guide')}</button>
             <button onClick={() => scrollToSection('as')} className="text-sm hover:text-accent transition-colors">{t('nav-as')}</button>
-            <button onClick={() => scrollToSection('inquiry')} className="text-sm hover:text-accent transition-colors">{t('nav-inquiry')}</button>
           </nav>
 
           <div className="flex items-center gap-4">
