@@ -373,137 +373,40 @@ export default function Home() {
                 <thead>
                   <tr className="border-b-2 border-border">
                     <th className="text-left py-3 px-4 font-bold">{language === 'ko' ? '재질명' : 'Material'}</th>
-                    <th className="text-left py-3 px-4 font-bold">{language === 'ko' ? '사이즈 (가로 x 세로 x 높이, cm)' : 'Sizes (W x D x H, cm)'}</th>
                     <th className="text-left py-3 px-4 font-bold">{language === 'ko' ? '특징' : 'Features'}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
                     <td className="py-3 px-4 font-semibold">{language === 'ko' ? '뉴에코블랙' : 'New Eco Black'}</td>
-                    <td className="py-3 px-4">6×6×3, 9×9×5, 14×10×3, 18×6×4.5</td>
                     <td className="py-3 px-4 text-muted-foreground">{t('materials-black1-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
                     <td className="py-3 px-4 font-semibold">{language === 'ko' ? 'E보드' : 'E-board'}</td>
-                    <td className="py-3 px-4">6×6×3, 9×9×5, 14×10×3, 18×6×4.5</td>
                     <td className="py-3 px-4 text-muted-foreground">{t('materials-gray1-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
                     <td className="py-3 px-4 font-semibold">{language === 'ko' ? 'NS보드' : 'NS Board'}</td>
-                    <td className="py-3 px-4">9×9×5, 9×9×6, 15×15×6, 22×18×4</td>
                     <td className="py-3 px-4 text-muted-foreground">{t('materials-gray2-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
                     <td className="py-3 px-4 font-semibold">{language === 'ko' ? '쿠션지' : 'Cushion Paper'}</td>
-                    <td className="py-3 px-4">9×9×5, 12×11.5×6.5, 14×10×3, 20×12×5, 22×14×8</td>
                     <td className="py-3 px-4 text-muted-foreground">{t('materials-white1-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
                     <td className="py-3 px-4 font-semibold">{language === 'ko' ? '로얄아이보리' : 'Royal Ivory'}</td>
-                    <td className="py-3 px-4">12×11.5×6.5, 22×18×4</td>
                     <td className="py-3 px-4 text-muted-foreground">{t('materials-white2-feature')}</td>
                   </tr>
                   <tr className="border-b border-border hover:bg-muted/50 transition-colors">
                     <td className="py-3 px-4 font-semibold">{language === 'ko' ? '얼스팩' : 'Earthpack'}</td>
-                    <td className="py-3 px-4">10×10×5, 15×12×6, 20×15×8, 25×20×10</td>
                     <td className="py-3 px-4 text-muted-foreground">{t('materials-other2-feature')}</td>
                   </tr>
                   <tr className="hover:bg-muted/50 transition-colors">
                     <td className="py-3 px-4 font-semibold">{language === 'ko' ? '에스카보드' : 'Esca Board'}</td>
-                    <td className="py-3 px-4">8×8×4, 12×10×5, 16×12×6, 20×16×8</td>
                     <td className="py-3 px-4 text-muted-foreground">{t('materials-other1-feature')}</td>
                   </tr>
                 </tbody>
               </table>
-            </div>
-          </div>
-        </section>
-
-        {/* Guide Section */}
-        <section id="guide" className="section-padding bg-background">
-          <div className="container">
-            <div className="section-title">
-              <div className="section-divider"></div>
-              <h2 className="section-title-text">{t('guide-title')}</h2>
-            </div>
-            <p className="text-lg mb-12 text-muted-foreground max-w-2xl">{t('guide-desc')}</p>
-            
-            <div className="grid md:grid-cols-4 gap-6 mb-12">
-              {[1, 2, 3, 4].map((step) => (
-                <div key={step} className="card-base p-8 text-center">
-                  <div className="text-4xl font-bold text-accent mb-4">{step}</div>
-                  <h4 className="font-bold">{t(`step${step}`)}</h4>
-                </div>
-              ))}
-            </div>
-
-            <div className="card-base p-8 mb-8">
-              <h3 className="text-xl font-bold mb-4">{t('guide-subtitle1')}</h3>
-              <p className="text-muted-foreground">{t('guide-content1')}</p>
-            </div>
-
-            <div className="card-base p-8 mb-8">
-              <h3 className="text-xl font-bold mb-4">스테이플러 사용법 동영상</h3>
-              <a href="https://youtu.be/2Xa0SjYElgs?si=cGDCgcEpylkA_RpI" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
-                <span>🎥 YouTube에서 보기</span>
-              </a>
-            </div>
-
-            <div className="card-base p-8">
-              <h3 className="text-xl font-bold mb-4">{t('guide-subtitle2')}</h3>
-              <div className="space-y-2 text-muted-foreground">
-                <p>{t('guide-caution')}</p>
-                <p>{t('guide-caution2')}</p>
-                <p>{t('guide-caution3')}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* A/S Section */}
-        <section id="as" className="section-padding bg-muted/30">
-          <div className="container">
-            <div className="section-title">
-              <div className="section-divider"></div>
-              <h2 className="section-title-text">{t('as-title')}</h2>
-            </div>
-            <p className="text-lg mb-12 text-muted-foreground max-w-2xl">{t('as-desc')}</p>
-            
-            <div className="grid md:grid-cols-2 gap-8 mb-8">
-              <div className="card-base p-8">
-                <h3 className="text-xl font-bold mb-4">{t('as-subtitle1')}</h3>
-                <p className="text-muted-foreground">{t('as-content1')}</p>
-              </div>
-              
-              <div className="card-base p-8">
-                <h3 className="text-xl font-bold mb-6">{t('as-contact-label')}</h3>
-                <div className="space-y-3 text-sm">
-                  <p>{t('as-phone')}</p>
-                  <p>{t('as-email')}</p>
-                  <p className="text-xs text-muted-foreground">{t('as-hours')}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="card-base p-8">
-              <h3 className="text-xl font-bold mb-6">부품 교체 동영상</h3>
-              <div className="grid md:grid-cols-3 gap-6">
-                <div>
-                  <a href="https://youtu.be/n6xiGrmB5uc?si=ShWIiVO6L8vse4Mj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
-                    <span>🎥 베어링 교체</span>
-                  </a>
-                </div>
-                <div>
-                  <a href="https://youtu.be/n6xiGrmB5uc?si=ShWIiVO6L8vse4Mj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
-                    <span>🎥 레일 받침 스프링 교체</span>
-                  </a>
-                </div>
-                <div>
-                  <a href="https://youtu.be/JcUgAz7YTwI?si=tdu8gGxIzFeO-2Ot" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
-                    <span>🎥 레일 스프링 교체</span>
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -698,6 +601,96 @@ export default function Home() {
             </form>
           </div>
         </section>
+
+        {/* Guide Section */}
+        <section id="guide" className="section-padding bg-background">
+          <div className="container">
+            <div className="section-title">
+              <div className="section-divider"></div>
+              <h2 className="section-title-text">{t('guide-title')}</h2>
+            </div>
+            <p className="text-lg mb-12 text-muted-foreground max-w-2xl">{t('guide-desc')}</p>
+            
+            <div className="grid md:grid-cols-4 gap-6 mb-12">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="card-base p-8 text-center">
+                  <div className="text-4xl font-bold text-accent mb-4">{step}</div>
+                  <h4 className="font-bold">{t(`step${step}`)}</h4>
+                </div>
+              ))}
+            </div>
+
+            <div className="card-base p-8 mb-8">
+              <h3 className="text-xl font-bold mb-4">{t('guide-subtitle1')}</h3>
+              <p className="text-muted-foreground">{t('guide-content1')}</p>
+            </div>
+
+            <div className="card-base p-8 mb-8">
+              <h3 className="text-xl font-bold mb-4">스테이플러 사용법 동영상</h3>
+              <a href="https://youtu.be/2Xa0SjYElgs?si=cGDCgcEpylkA_RpI" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
+                <span>🎥 YouTube에서 보기</span>
+              </a>
+            </div>
+
+            <div className="card-base p-8">
+              <h3 className="text-xl font-bold mb-4">{t('guide-subtitle2')}</h3>
+              <div className="space-y-2 text-muted-foreground">
+                <p>{t('guide-caution')}</p>
+                <p>{t('guide-caution2')}</p>
+                <p>{t('guide-caution3')}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* A/S Section */}
+        <section id="as" className="section-padding bg-muted/30">
+          <div className="container">
+            <div className="section-title">
+              <div className="section-divider"></div>
+              <h2 className="section-title-text">{t('as-title')}</h2>
+            </div>
+            <p className="text-lg mb-12 text-muted-foreground max-w-2xl">{t('as-desc')}</p>
+            
+            <div className="grid md:grid-cols-2 gap-8 mb-8">
+              <div className="card-base p-8">
+                <h3 className="text-xl font-bold mb-4">{t('as-subtitle1')}</h3>
+                <p className="text-muted-foreground">{t('as-content1')}</p>
+              </div>
+              
+              <div className="card-base p-8">
+                <h3 className="text-xl font-bold mb-6">{t('as-contact-label')}</h3>
+                <div className="space-y-3 text-sm">
+                  <p>{t('as-phone')}</p>
+                  <p>{t('as-email')}</p>
+                  <p className="text-xs text-muted-foreground">{t('as-hours')}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="card-base p-8">
+              <h3 className="text-xl font-bold mb-6">부품 교체 동영상</h3>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div>
+                  <a href="https://youtu.be/n6xiGrmB5uc?si=ShWIiVO6L8vse4Mj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
+                    <span>🎥 베어링 교체</span>
+                  </a>
+                </div>
+                <div>
+                  <a href="https://youtu.be/n6xiGrmB5uc?si=ShWIiVO6L8vse4Mj" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
+                    <span>🎥 레일 받침 스프링 교체</span>
+                  </a>
+                </div>
+                <div>
+                  <a href="https://youtu.be/JcUgAz7YTwI?si=tdu8gGxIzFeO-2Ot" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline font-semibold">
+                    <span>🎥 레일 스프링 교체</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
 
       {/* Footer */}
