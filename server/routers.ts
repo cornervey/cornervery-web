@@ -5,6 +5,8 @@ import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { createInquiry } from "./db";
 import { notifyOwner } from "./_core/notification";
+import { storagePut } from "./storage";
+import { randomBytes } from "crypto";
 
 export const appRouter = router({
   // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -21,6 +23,38 @@ export const appRouter = router({
   }),
 
   inquiry: router({
+    uploadFile: publicProcedure
+      .input(
+        z.object({
+          fileName: z.string().min(1, "파일명은 필수입니다"),
+          fileData: z.string(), // base64 encoded file data
+          contentType: z.string().default("application/octet-stream"),
+        })
+      )
+      .mutation(async ({ input }) => {
+        try {
+          // Decode base64 to buffer
+          const buffer = Buffer.from(input.fileData, "base64");
+          
+          // Generate unique file key
+          const randomSuffix = randomBytes(8).toString("hex");
+          const fileKey = `inquiries/finishing-files/${randomSuffix}-${input.fileName}`;
+          
+          // Upload to storage
+          const { url } = await storagePut(fileKey, buffer, input.contentType);
+          
+          return {
+            success: true,
+            url,
+            fileName: input.fileName,
+          };
+        } catch (error) {
+          console.error("Failed to upload file:", error);
+          throw new Error(
+            "파일 업로드 중 오류가 발생했습니다. 파일 크기를 확인하고 다시 시도해주세요."
+          );
+        }
+      }),
     submit: publicProcedure
       .input(
         z.object({
@@ -35,6 +69,7 @@ export const appRouter = router({
           boxSize: z.string().min(1, "박스규격은 필수입니다"),
           paperType: z.string().min(1, "종이선택은 필수입니다"),
           finishing: z.string().optional(),
+          finishingFileUrl: z.string().optional(),
           divider: z.string().optional(),
           address: z.string().optional(),
           message: z.string().optional(),
@@ -58,6 +93,7 @@ export const appRouter = router({
 박스형태: ${input.boxShape}
 박스규격: ${input.boxSize}
 종이선택: ${input.paperType}
+듄가공 파일: ${input.finishingFileUrl ? input.finishingFileUrl : "업로드되지 않음"}
 
 추가 메시지: ${input.message || "없음"}`;
 

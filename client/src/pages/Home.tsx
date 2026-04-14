@@ -254,13 +254,17 @@ export default function Home() {
     boxSize: '',
     paperType: '',
     finishing: '',
+    finishingFileUrl: '',
     divider: '',
     address: '',
     message: '',
   });
+  const [fileUploadProgress, setFileUploadProgress] = useState<number>(0);
+  const [uploadedFileName, setUploadedFileName] = useState<string>('');
 
   const t = (key: string) => translations[language][key as keyof typeof translations['ko']] || key;
   const submitInquiry = trpc.inquiry.submit.useMutation();
+  const uploadFile = trpc.inquiry.uploadFile.useMutation();
 
   const handleScroll = () => {
     setIsHeaderFixed(window.scrollY > 0);
@@ -293,12 +297,53 @@ export default function Home() {
         boxSize: '',
         paperType: '',
         finishing: '',
+        finishingFileUrl: '',
         divider: '',
         address: '',
         message: '',
       });
+      setUploadedFileName('');
     } catch (error) {
       toast.error(error instanceof Error ? error.message : '오류가 발생했습니다.');
+    }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setFileUploadProgress(0);
+      const reader = new FileReader();
+      
+      reader.onload = async (event) => {
+        try {
+          const base64Data = (event.target?.result as string)?.split(',')[1];
+          if (!base64Data) throw new Error('파일 읽기 실패');
+          
+          setFileUploadProgress(50);
+          
+          const result = await uploadFile.mutateAsync({
+            fileName: file.name,
+            fileData: base64Data,
+            contentType: file.type || 'application/octet-stream',
+          });
+          
+          setFileUploadProgress(100);
+          setFormData({ ...formData, finishingFileUrl: result.url });
+          setUploadedFileName(file.name);
+          toast.success(language === 'ko' ? '파일이 성공적으로 업로드되었습니다.' : 'File uploaded successfully.');
+          
+          setTimeout(() => setFileUploadProgress(0), 1000);
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : (language === 'ko' ? '파일 업로드 실패' : 'File upload failed'));
+          setFileUploadProgress(0);
+        }
+      };
+      
+      reader.readAsDataURL(file);
+    } catch (error) {
+      toast.error(language === 'ko' ? '파일 처리 중 오류 발생' : 'Error processing file');
     }
   };
 
@@ -559,6 +604,40 @@ export default function Home() {
                   onChange={(e) => setFormData({ ...formData, finishing: e.target.value })}
                   className="input-base min-h-24"
                 />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold mb-2">{language === 'ko' ? '후가공 파일 업로드' : 'Finishing File Upload'}</label>
+                <div className="border-2 border-dashed border-border rounded-lg p-6 text-center hover:bg-muted/50 transition-colors">
+                  <input
+                    type="file"
+                    id="finishing-file"
+                    onChange={handleFileUpload}
+                    disabled={uploadFile.isPending}
+                    className="hidden"
+                    accept=".ai,.pdf,.png,.jpg,.jpeg,.gif,.svg,.eps,.cdr"
+                  />
+                  <label htmlFor="finishing-file" className="cursor-pointer block">
+                    <div className="text-2xl mb-2">📁</div>
+                    <p className="font-semibold text-sm mb-1">
+                      {uploadedFileName || (language === 'ko' ? '파일을 클릭하거나 드래그하여 업로드' : 'Click or drag file to upload')}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {language === 'ko' ? '칼선 파일, 일러스트, 이미지 등 (AI, PDF, PNG, JPG, GIF, SVG, EPS, CDR)' : 'Cut line files, illustrations, images, etc. (AI, PDF, PNG, JPG, GIF, SVG, EPS, CDR)'}
+                    </p>
+                  </label>
+                </div>
+                {fileUploadProgress > 0 && fileUploadProgress < 100 && (
+                  <div className="mt-3 w-full bg-muted rounded-full h-2 overflow-hidden">
+                    <div
+                      className="bg-accent h-full transition-all duration-300"
+                      style={{ width: `${fileUploadProgress}%` }}
+                    />
+                  </div>
+                )}
+                {uploadedFileName && (
+                  <p className="text-xs text-green-600 mt-2 font-medium">✓ {uploadedFileName}</p>
+                )}
               </div>
 
               <div>

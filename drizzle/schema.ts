@@ -41,6 +41,7 @@ export const inquiries = mysqlTable("inquiries", {
   boxSize: varchar("boxSize", { length: 100 }).notNull(), // 박스규격 (가로 x 세로 x 높이)
   paperType: varchar("paperType", { length: 255 }).notNull(), // 종이선택
   finishing: text("finishing"), // 후가공
+  finishingFileUrl: text("finishingFileUrl"), // 후가공 파일 URL
   divider: text("divider"), // 식기리 및 칸막이
   address: text("address"), // 납품주소
   message: text("message"), // 문의 메시지
